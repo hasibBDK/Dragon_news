@@ -1,9 +1,19 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: ["./src/**/*.{html,js}"],
+  content: [
+    "./index.html",
+    "./src/**/*.{js,ts,jsx,tsx}",
+  ],
   theme: {
-    extend: {},
+    extend: {
+      fontFamily:{
+        sora: ['Sora', 'sans-serif'],
+        poppins: ['Poppins', 'sans-serif'],
+        exo2: ['"Exo 2"', 'sans-serif'],
+      },
+    },
   },
-  plugins: [],
+  
+  plugins: [require("daisyui")],
 }
 
