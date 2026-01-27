@@ -1,4 +1,5 @@
 import { FaStar, FaEye, FaBookmark, FaShareAlt } from "react-icons/fa";
+import { Link } from "react-router-dom";
 
 const NewsCard = ({ news }) => {
   const {
@@ -11,7 +12,7 @@ const NewsCard = ({ news }) => {
   } = news;
 
   return (
-    <div className="card bg-base-100 shadow-lg m-4 ">
+    <div className="card bg-bas shadow-lg m-4  ">
       
       {/* Header */}
       <div className="flex items-center justify-between p-4 bg-base-200">
@@ -34,20 +35,20 @@ const NewsCard = ({ news }) => {
       </div>
 
       {/* Body */}
-      <div className="card-body">
-        <h2 className="card-title text-lg">{title}</h2>
+      <div className="p-4">
+        <h2 className="card-title text-lg font-bold text-black">{title}</h2>
 
         <img
           src={thumbnail_url}
           alt={title}
-          className="rounded-lg my-3 h-64"
+          className="rounded-lg my-3 w-full h-80"
         />
 
         <p className="text-sm text-gray-600">
           {details.slice(0, 150)}...
-          <span className="text-primary font-semibold cursor-pointer ml-1">
+          <Link to = {`/news/${news._id}`} className="text-primary font-semibold cursor-pointer ml-1">
             Read More
-          </span>
+          </Link>
         </p>
       </div>
 

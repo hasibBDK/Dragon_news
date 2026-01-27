@@ -17,7 +17,7 @@ const HomeLayout = () => {
       <nav className="w-10/12 mx-auto py-6">
         <Nav></Nav>
       </nav>
-      <main className="w-10/12 mx-auto pt-5 grid md:grid-cols-12 border gap-2">
+      <main className="w-10/12 mx-auto pt-5 grid md:grid-cols-12 shadow-xl gap-2">
         <aside className="left col-span-3 "><Leftnabvar></Leftnabvar></aside>
         <section className="col-span-6 ">
           <Outlet>

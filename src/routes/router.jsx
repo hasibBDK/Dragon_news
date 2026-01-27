@@ -1,6 +1,10 @@
 import { createBrowserRouter, Navigate } from "react-router-dom";
 import HomeLayout from "../layouts/HomeLayot";
 import Newspage from "../Pages/Newspage";
+import AuthLayout from "../layouts/Authlayout";
+import Login from "../Pages/Login";
+import Register from "../Pages/Register";
+import Readpage from "../Pages/Readpage";
 
 const router = createBrowserRouter([
     {
@@ -18,13 +22,24 @@ const router = createBrowserRouter([
             },
         ]
     },
+    
     {
-        path: "/news",
-        element: <div>News</div>,
+        path: "/news/:id",
+        element: <Readpage></Readpage>,
     },
     {
         path: "auth",
-        element: <div>Login</div>,
+        element: <AuthLayout></AuthLayout>,
+        children: [
+            {
+                path: "login",
+                element: <Login></Login>,
+            },
+            {
+                path: "register",
+                element: <Register></Register>,
+            },
+        ]
     },
     {
         path: "*",
