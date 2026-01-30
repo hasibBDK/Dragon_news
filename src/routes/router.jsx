@@ -5,6 +5,7 @@ import AuthLayout from "../layouts/Authlayout";
 import Login from "../Pages/Login";
 import Register from "../Pages/Register";
 import Readpage from "../Pages/Readpage";
+import PrivateRoute from "./PrivateRoute";
 
 const router = createBrowserRouter([
     {
@@ -25,7 +26,10 @@ const router = createBrowserRouter([
     
     {
         path: "/news/:id",
-        element: <Readpage></Readpage>,
+        element: <PrivateRoute>
+            <Readpage></Readpage>
+        </PrivateRoute>,
+        loader : ({params})=> fetch(`https://openapi.programming-hero.com/api/news/${params.id}`)
     },
     {
         path: "auth",

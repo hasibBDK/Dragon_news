@@ -1,18 +1,23 @@
 import { useContext } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Authcontext } from "../Provider/Authprovider";
+import { useState } from "react";
 const Register = () => {
 
-  const {createUser,setUser} = useContext(Authcontext);
-  
-
+  const {createUser,setUser,UpdateuserProfile} = useContext(Authcontext);
+  const [error, setError] = useState({});
+  const navigate = useNavigate();
     const handleSubmit = (event) => {
         event.preventDefault();
         const form = event.target;
         const name = form.name.value;
         const photo = form.photo.value;
         const email = form.email.value;
-        const password = form.password.value
+        const password = form.password.value;
+        if(password.length < 6){
+            setError({...error, password:"Password must be at least 6 characters long"});
+            return;
+        }
         console.log(name, photo, email, password);
 
         createUser(email, password)
@@ -20,9 +25,14 @@ const Register = () => {
             const user = result.user;
             console.log(user);
             setUser(user);
+            UpdateuserProfile({displayName:name, photoURL:photo})
+            .then(()=>{
+                navigate("/");
+            })
+            .catch(err => console.log(err));
         })
-        .catch(error => {
-            console.log(error);
+        .catch(err => {
+            console.log(err);
         })
     }
 
@@ -59,6 +69,9 @@ const Register = () => {
             <span className="label-text">Password</span>
           </label>
           <input name="password" type="password" placeholder="password" className="input input-bordered" required />
+          {
+            error.password && <p className="text-red-600 text-sm">{error.password}</p>
+          }
           <label className="label">
             <a href="#" className="label-text-alt link link-hover">Forgot password?</a>
           </label>
